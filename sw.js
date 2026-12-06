@@ -1,5 +1,5 @@
 // Service Worker: App offline verfügbar machen und angesehene Kartenkacheln zwischenspeichern
-const APP_CACHE = 'gpxnav-app-v3';
+const APP_CACHE = 'gpxnav-app-v4';
 const TILE_CACHE = 'gpxnav-tiles-v1';
 const MAX_TILES = 4000;
 const APP_FILES = ['./', 'index.html', 'style.css', 'app.js', 'gpx.js', 'manifest.webmanifest', 'icon.svg',

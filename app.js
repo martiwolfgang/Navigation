@@ -94,7 +94,9 @@ $('testVoiceBtn').onclick = () => {
   const was = settings.voice; settings.voice = true;
   speak(`In ${settings.announce} Metern rechts abbiegen`);
   settings.voice = was;
-  beep(1);
+  const v = germanVoice();
+  toast((v ? 'Stimme: ' + v.name : 'Keine deutsche Stimme gefunden – Standardstimme wird verwendet') +
+    (was ? '' : ' · Hinweis: Sprachausgabe ist ausgeschaltet (🔇)'), 4000);
 };
 
 // ---------- Sprachausgabe & Töne ----------
@@ -103,26 +105,48 @@ function unlockAudio() {
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     audioCtx.resume();
-    // iOS: Sprachausgabe muss einmal durch eine Benutzeraktion ausgelöst werden
-    if ('speechSynthesis' in window && !unlockAudio.done) {
-      speechSynthesis.speak(new SpeechSynthesisUtterance(''));
-      unlockAudio.done = true;
-    }
   } catch { /* egal */ }
 }
+
+// Sprachausgabe. Hinweise zu Handy-Browsern:
+// - Die erste Ansage muss direkt aus einem Tipp heraus kommen (Start-Knopf / 🔊) – das schaltet sie frei.
+// - cancel() direkt vor speak() verschluckt auf Android-Chrome die neue Ansage → kurz warten.
+// - Die Utterance muss referenziert bleiben, sonst bricht Chrome sie ab.
+const synth = window.speechSynthesis || null;
+let currentUtterance = null, voices = [];
+if (synth) {
+  const loadVoices = () => { voices = synth.getVoices(); };
+  loadVoices();
+  if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices);
+}
 function germanVoice() {
-  const vs = 'speechSynthesis' in window ? speechSynthesis.getVoices() : [];
-  return vs.find(v => v.lang === 'de-CH') || vs.find(v => v.lang === 'de-DE') ||
-         vs.find(v => (v.lang || '').toLowerCase().startsWith('de'));
+  if (!voices.length && synth) voices = synth.getVoices();
+  return voices.find(v => v.lang === 'de-CH') || voices.find(v => v.lang === 'de-DE') ||
+         voices.find(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith('de'));
 }
 function speak(text) {
-  if (!settings.voice || !('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'de-DE';
-  const v = germanVoice(); if (v) u.voice = v;
-  speechSynthesis.speak(u);
+  if (!settings.voice) return;
+  if (!synth) { toast('Dieser Browser unterstützt keine Sprachausgabe.'); return; }
+  const go = () => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE';
+    const v = germanVoice(); if (v) u.voice = v;
+    u.onerror = e => {
+      if (e.error !== 'interrupted' && e.error !== 'canceled')
+        toast('Sprachausgabe-Fehler: ' + e.error + (e.error === 'not-allowed' ? ' – bitte 🔊 antippen' : ''), 5000);
+    };
+    u.onend = () => { if (currentUtterance === u) currentUtterance = null; };
+    currentUtterance = u;
+    synth.resume(); // falls der Browser die Ausgabe pausiert hat
+    synth.speak(u);
+  };
+  if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(go, 250); }
+  else go();
 }
+// Nach dem Zurückkehren in die App hängt die Sprachausgabe manchmal → Warteschlange leeren
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && synth && !synth.speaking) { synth.cancel(); synth.resume(); }
+});
 function beep(times = 3) {
   if (!settings.beep || !audioCtx) return;
   let t = audioCtx.currentTime;
