@@ -1,8 +1,9 @@
 // Service Worker: App offline verfügbar machen und angesehene Kartenkacheln zwischenspeichern
-const APP_CACHE = 'gpxnav-app-v4';
-const TILE_CACHE = 'gpxnav-tiles-v1';
+const APP_CACHE = 'gpxnav-app-v5';
+const TILE_CACHE = 'gpxnav-tiles-v1';       // automatisch: zuletzt angesehene Kacheln (begrenzt)
+const OFFLINE_CACHE = 'gpxnav-offline-v1';  // bewusst heruntergeladene Kacheln (nie automatisch gelöscht)
 const MAX_TILES = 4000;
-const APP_FILES = ['./', 'index.html', 'style.css', 'app.js', 'gpx.js', 'manifest.webmanifest', 'icon.svg',
+const APP_FILES = ['./', 'index.html', 'style.css', 'app.js', 'gpx.js', 'offline.js', 'manifest.webmanifest', 'icon.svg',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 
 self.addEventListener('install', e => {
@@ -11,7 +12,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(k => k !== APP_CACHE && k !== TILE_CACHE).map(k => caches.delete(k))
+    keys.filter(k => k !== APP_CACHE && k !== TILE_CACHE && k !== OFFLINE_CACHE).map(k => caches.delete(k))
   )).then(() => self.clients.claim()));
 });
 
@@ -21,13 +22,17 @@ self.addEventListener('fetch', e => {
 
   // Kartenkacheln: zuerst Cache, sonst Netz (und speichern)
   if (url.hostname === 'wmts.geo.admin.ch') {
-    e.respondWith(caches.open(TILE_CACHE).then(async cache => {
-      const hit = await cache.match(e.request);
+    e.respondWith((async () => {
+      const offline = await (await caches.open(OFFLINE_CACHE)).match(e.request.url, { ignoreVary: true });
+      if (offline) return offline;
+      const cache = await caches.open(TILE_CACHE);
+      const hit = await cache.match(e.request.url, { ignoreVary: true });
       if (hit) return hit;
       const res = await fetch(e.request);
-      if (res.ok) { cache.put(e.request, res.clone()); trim(cache); }
+      // Download aus dem Offline-Panel (cache:'no-store') nicht doppelt ablegen
+      if (res.ok && e.request.cache !== 'no-store') { cache.put(e.request.url, res.clone()); trim(cache); }
       return res;
-    }));
+    })());
     return;
   }
 

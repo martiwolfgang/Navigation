@@ -34,7 +34,36 @@
     <button class="btn icon" id="fitBtn" title="Ganze Route zeigen">⤢</button>
     <button class="btn icon" id="reverseBtn" title="Route umkehren">⇅</button>
     <button class="btn icon" id="voiceBtn" title="Sprachausgabe ein/aus">🔊</button>
+    <button class="btn icon" id="offlineBtn" title="Karte offline speichern">📥</button>
     <button class="btn icon" id="settingsBtn" title="Einstellungen">⚙️</button>
+  </div>
+
+  <!-- Offline-Karten -->
+  <div id="offlineMenu" class="panelMenu hidden">
+    <h3>Karte offline speichern</h3>
+    <div class="seg">
+      <label><input type="radio" name="offArea" value="route" checked> Entlang der Route</label>
+      <label><input type="radio" name="offArea" value="view"> Aktueller Ausschnitt</label>
+    </div>
+    <label>Max. Detailstufe
+      <select id="offZoom">
+        <option value="15">Übersicht (1:25 000)</option>
+        <option value="16">Mittel</option>
+        <option value="17" selected>Detailliert (empfohlen)</option>
+        <option value="18">Maximal (sehr viele Kacheln)</option>
+      </select>
+    </label>
+    <label id="offBufferRow">Breite neben der Route: <b><span id="offBufferVal"></span> m</b>
+      <input type="range" id="offBuffer" min="100" max="1000" step="100" value="300"></label>
+    <div id="offInfo" class="info">–</div>
+    <div id="offProgress" class="progress hidden"><div id="offBar"></div></div>
+    <div id="offStatus" class="info"></div>
+    <button class="btn wide" id="offStart">📥 Herunterladen</button>
+    <button class="btn hidden" id="offCancel">Abbrechen</button>
+    <hr>
+    <div id="offStored" class="info">Gespeichert: –</div>
+    <button class="btn" id="offClear">🗑️ Offline-Karten löschen</button>
+    <button class="btn" id="offClose">Schliessen</button>
   </div>
 
   <!-- Abbiegehinweis -->
@@ -91,5 +120,6 @@
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="gpx.js"></script>
   <script src="app.js"></script>
+  <script src="offline.js"></script>
 </body>
 </html>

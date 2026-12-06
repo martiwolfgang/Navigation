@@ -82,7 +82,9 @@ sUi.announce.oninput = e => { settings.announce = +e.target.value; saveSettings(
 sUi.voice.onchange = e => { settings.voice = e.target.checked; saveSettings(); renderSettings(); };
 sUi.beep.onchange = e => { settings.beep = e.target.checked; saveSettings(); };
 sUi.vibrate.onchange = e => { settings.vibrate = e.target.checked; saveSettings(); };
-$('settingsBtn').onclick = e => { e.stopPropagation(); sUi.menu.classList.toggle('hidden'); };
+$('settingsBtn').onclick = e => {
+  e.stopPropagation(); sUi.menu.classList.toggle('hidden'); $('offlineMenu').classList.add('hidden');
+};
 $('closeSettingsBtn').onclick = () => sUi.menu.classList.add('hidden');
 $('voiceBtn').onclick = () => {
   settings.voice = !settings.voice; saveSettings(); renderSettings(); unlockAudio();

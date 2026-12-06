@@ -19,7 +19,10 @@ Web-App (PWA) fürs Handy: GPX-Datei öffnen, Route auf der swisstopo-Landeskart
 - Meldung bei Ziel
 - Höhenprofil mit aktueller Position (antippen zeigt den Punkt auf der Karte)
 - Route umkehren (⇅), Bildschirm bleibt während der Navigation an
-- Letzte Route bleibt gespeichert; angesehene Kartenkacheln werden offline zwischengespeichert
+- **Karte offline speichern (📥)**: entlang der Route (Breite 100–1000 m) oder aktueller Ausschnitt,
+  Detailstufe wählbar, mit Grössenschätzung, Fortschritt und Abbrechen. Gespeichert werden die aktuelle
+  Grundkarte und (falls eingeschaltet) die Wanderwege. Bereits vorhandene Kacheln werden übersprungen.
+- Letzte Route bleibt gespeichert; zuletzt angesehene Kartenkacheln werden zusätzlich automatisch zwischengespeichert
 
 ## Lokal testen (PC)
 ```powershell
