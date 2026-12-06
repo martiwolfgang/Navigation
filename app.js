@@ -213,10 +213,29 @@ function setupRoute(fit) {
     ` · ${route.turns.length} Abzweigungen` +
     (route.hasEle ? ` · ↑${Math.round(route.totalAsc)} m ↓${Math.round(route.totalDesc)} m` : '');
   ui.nav.disabled = false;
+  $('clearBtn').classList.remove('hidden');
   if (fit) map.fitBounds(lines.todo.getBounds(), { padding: [30, 30] });
   updateStats(null);
   drawProfile();
 }
+
+function clearRoute() {
+  if (navActive) stopNav();
+  if (lines) { Object.values(lines).forEach(l => l.remove()); lines = null; }
+  [startEndLayer, wptLayer, turnLayer].forEach(g => g.clearLayers());
+  if (profileMarker) { profileMarker.remove(); profileMarker = null; }
+  gpx = null; route = null; reversed = false; lastIdx = null;
+  ['gpx', 'gpxName', 'reversed'].forEach(k => localStorage.removeItem(k));
+  ui.name.textContent = 'Keine Route geladen';
+  ui.nav.disabled = true;
+  $('clearBtn').classList.add('hidden');
+  [ui.remain, ui.ascent, ui.descent, ui.time, ui.ele].forEach(e => e.textContent = '–');
+  drawProfile();
+  toast('Route gelöscht');
+}
+$('clearBtn').onclick = () => {
+  if (gpx && confirm(`Route „${gpx.name}“ löschen?`)) clearRoute();
+};
 
 // ---------- Knöpfe ----------
 ui.fit.onclick = () => {
