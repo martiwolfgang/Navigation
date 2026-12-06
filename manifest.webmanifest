@@ -1,0 +1,18 @@
+{
+  "name": "GPX Navigation Schweiz",
+  "short_name": "GPX Nav",
+  "description": "GPX-Routen auf der swisstopo-Karte anzeigen und navigieren",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#d52b1e",
+  "lang": "de",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": { "application/gpx+xml": [".gpx"] } }
+  ]
+}

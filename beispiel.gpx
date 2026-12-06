@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Beispiel" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Test-Route (fiktiv, nicht zum Wandern)</name></metadata>
+  <wpt lat="47.0331" lon="8.5946"><name>Lauerz</name></wpt>
+  <trk>
+    <name>Beispiel Lauerzersee</name>
+    <trkseg>
+      <trkpt lat="47.0186" lon="8.6168"><ele>455</ele></trkpt>
+      <trkpt lat="47.0222" lon="8.6105"><ele>452</ele></trkpt>
+      <trkpt lat="47.0262" lon="8.6040"><ele>460</ele></trkpt>
+      <trkpt lat="47.0301" lon="8.5985"><ele>458</ele></trkpt>
+      <trkpt lat="47.0331" lon="8.5946"><ele>455</ele></trkpt>
+      <trkpt lat="47.0372" lon="8.5899"><ele>470</ele></trkpt>
+      <trkpt lat="47.0420" lon="8.5862"><ele>520</ele></trkpt>
+      <trkpt lat="47.0465" lon="8.5905"><ele>580</ele></trkpt>
+      <trkpt lat="47.0478" lon="8.5990"><ele>610</ele></trkpt>
+      <trkpt lat="47.0452" lon="8.6080"><ele>570</ele></trkpt>
+      <trkpt lat="47.0410" lon="8.6158"><ele>510</ele></trkpt>
+      <trkpt lat="47.0356" lon="8.6220"><ele>470</ele></trkpt>
+      <trkpt lat="47.0290" lon="8.6245"><ele>458</ele></trkpt>
+      <trkpt lat="47.0230" lon="8.6222"><ele>455</ele></trkpt>
+      <trkpt lat="47.0186" lon="8.6168"><ele>455</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

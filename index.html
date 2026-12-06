@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#d52b1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>GPX Navigation</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Obere Leiste -->
+  <header id="topbar">
+    <label class="btn" id="openBtn" title="GPX-Datei öffnen">
+      <input type="file" id="fileInput" accept=".gpx,application/gpx+xml,application/xml,text/xml,application/octet-stream" hidden>
+      📂 GPX
+    </label>
+    <div id="trackName">Keine Route geladen</div>
+    <button class="btn icon" id="layerBtn" title="Kartenebene wechseln">🗺️</button>
+  </header>
+
+  <!-- Rechte Kartenknöpfe -->
+  <div id="mapButtons">
+    <button class="btn icon" id="locateBtn" title="Auf meinen Standort zentrieren">◎</button>
+    <button class="btn icon" id="fitBtn" title="Ganze Route zeigen">⤢</button>
+    <button class="btn icon" id="reverseBtn" title="Route umkehren">⇅</button>
+    <button class="btn icon" id="voiceBtn" title="Sprachausgabe ein/aus">🔊</button>
+    <button class="btn icon" id="settingsBtn" title="Einstellungen">⚙️</button>
+  </div>
+
+  <!-- Abbiegehinweis -->
+  <div id="turnBanner" class="hidden">
+    <svg id="turnArrow" viewBox="-50 -50 100 100"><path id="turnPath" d="" fill="none" stroke="currentColor"
+      stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="turnText">
+      <div id="turnDist">–</div>
+      <div id="turnLabel">–</div>
+      <div id="turnSub"></div>
+    </div>
+  </div>
+
+  <!-- Einstellungen -->
+  <div id="settingsMenu" class="hidden">
+    <h3>Einstellungen</h3>
+    <label>Korridor (Alarm bei Abweichung): <b><span id="corridorVal"></span> m</b>
+      <input type="range" id="corridorIn" min="10" max="30" step="1"></label>
+    <label>Abbiegehinweis vorher: <b><span id="announceVal"></span> m</b>
+      <input type="range" id="announceIn" min="10" max="60" step="5"></label>
+    <label class="row"><input type="checkbox" id="voiceIn"> Sprachausgabe</label>
+    <label class="row"><input type="checkbox" id="beepIn"> Alarmton bei Abweichung</label>
+    <label class="row"><input type="checkbox" id="vibrateIn"> Vibration</label>
+    <button class="btn" id="testVoiceBtn">🔊 Ansage testen</button>
+    <button class="btn" id="closeSettingsBtn">Schliessen</button>
+  </div>
+
+  <!-- Ebenen-Auswahl -->
+  <div id="layerMenu" class="hidden">
+    <button data-layer="farbe">Landeskarte farbig</button>
+    <button data-layer="grau">Landeskarte grau</button>
+    <button data-layer="luftbild">Luftbild (SWISSIMAGE)</button>
+    <label><input type="checkbox" id="hikingToggle" checked> Wanderwege</label>
+  </div>
+
+  <!-- Unteres Panel -->
+  <section id="panel">
+    <div id="offTrack" class="hidden">⚠️ Route verlassen: <span id="offDist">–</span></div>
+    <div id="gpsWarn" class="hidden"></div>
+    <div id="stats">
+      <div><span class="label">Rest</span><span id="sRemain">–</span></div>
+      <div><span class="label">↑ Rest</span><span id="sAscent">–</span></div>
+      <div><span class="label">↓ Rest</span><span id="sDescent">–</span></div>
+      <div><span class="label">Zeit</span><span id="sTime">–</span></div>
+      <div><span class="label">Höhe</span><span id="sEle">–</span></div>
+    </div>
+    <canvas id="profile" height="70"></canvas>
+    <button class="btn wide" id="navBtn" disabled>▶ Navigation starten</button>
+  </section>
+
+  <div id="toast" class="hidden"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="gpx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
